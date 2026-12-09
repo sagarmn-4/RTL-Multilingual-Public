@@ -479,6 +479,7 @@
     figma.ui.postMessage({ type: "translate-items", language, targetLanguageCode: LANGUAGE_PROFILES[language].code, direction, items });
   }
   async function replaceTextPreservingTypography(node, text, language) {
+    var _a;
     const currentFonts = node.characters.length > 0 ? node.getRangeAllFontNames(0, node.characters.length) : [];
     await Promise.all(currentFonts.map((font) => figma.loadFontAsync(font)));
     const originalLength = node.characters.length;
@@ -489,6 +490,12 @@
       const font = replacement ? await automaticFont(segment.fontName, language, node.name) : segment.fontName;
       await figma.loadFontAsync(font);
       plans.push({ segment, font, replacement });
+    }
+    if (text.includes("\n")) {
+      node.characters = text;
+      const replacementFont = (_a = plans.find((p) => p.replacement)) == null ? void 0 : _a.font;
+      if (replacementFont) node.setRangeFontName(0, node.characters.length, replacementFont);
+      return plans.some((p) => p.replacement);
     }
     for (let index = plans.length - 1; index >= 0; index -= 1) {
       const plan = plans[index];

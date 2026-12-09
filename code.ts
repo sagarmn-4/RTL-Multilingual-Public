@@ -547,6 +547,14 @@ async function replaceTextPreservingTypography(node: TextNode, text: string, lan
     await figma.loadFontAsync(font)
     plans.push({ segment, font, replacement })
   }
+  // For multi-line text use direct assignment — insertCharacters drops \n across segment boundaries.
+  if (text.includes('\n')) {
+    node.characters = text
+    const replacementFont = plans.find((p) => p.replacement)?.font
+    if (replacementFont) node.setRangeFontName(0, node.characters.length, replacementFont)
+    return plans.some((p) => p.replacement)
+  }
+
   // Replace ranges backwards so every inserted range inherits its original typography.
   for (let index = plans.length - 1; index >= 0; index -= 1) {
     const plan = plans[index]
