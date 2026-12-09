@@ -191,18 +191,32 @@
     }
 
     async function translateText(text, target) {
-      const translated = []
-      for (const part of chunks(text, 4000)) {
-        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
-          encodeURIComponent(target) + '&dt=t&q=' + encodeURIComponent(part)
-        const response = await fetch(url)
-        if (!response.ok) throw new Error('Translation service returned ' + response.status)
-        const data = await response.json()
-        const value = Array.isArray(data[0]) ? data[0].map((segment) => segment[0] || '').join('') : ''
-        if (!value) throw new Error('No translation returned')
-        translated.push(value)
+      // Split by newlines to preserve line breaks
+      const lines = text.split('\n')
+      const translatedLines = []
+
+      for (const line of lines) {
+        // Skip empty lines but preserve them in output
+        if (line.trim() === '') {
+          translatedLines.push('')
+          continue
+        }
+
+        const translated = []
+        for (const part of chunks(line, 4000)) {
+          const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
+            encodeURIComponent(target) + '&dt=t&q=' + encodeURIComponent(part)
+          const response = await fetch(url)
+          if (!response.ok) throw new Error('Translation service returned ' + response.status)
+          const data = await response.json()
+          const value = Array.isArray(data[0]) ? data[0].map((segment) => segment[0] || '').join('') : ''
+          if (!value) throw new Error('No translation returned')
+          translated.push(value)
+        }
+        translatedLines.push(translated.join(''))
       }
-      return translated.join('')
+
+      return translatedLines.join('\n')
     }
 
     button.addEventListener('click', () => {
