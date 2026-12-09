@@ -550,8 +550,13 @@ async function replaceTextPreservingTypography(node: TextNode, text: string, lan
   // For multi-line text use direct assignment — insertCharacters drops \n across segment boundaries.
   if (text.includes('\n')) {
     node.characters = text
-    const replacementFont = plans.find((p) => p.replacement)?.font
-    if (replacementFont) node.setRangeFontName(0, node.characters.length, replacementFont)
+    for (let i = 0; i < plans.length; i++) {
+      const plan = plans[i]
+      if (!plan.replacement) continue
+      const start = Math.round(plan.segment.start / originalLength * text.length)
+      const end = i === plans.length - 1 ? text.length : Math.round(plan.segment.end / originalLength * text.length)
+      if (start < end) node.setRangeFontName(start, Math.min(end, text.length), plan.font)
+    }
     return plans.some((p) => p.replacement)
   }
 

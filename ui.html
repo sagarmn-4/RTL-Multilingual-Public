@@ -191,8 +191,9 @@
     }
 
     async function translateText(text, target) {
-      // Split by newlines to preserve line breaks
-      const lines = text.split('\n')
+      // Normalize all line break variants then split
+      const normalized = text.replace(/\r\n|\r|\u2028|\u2029/g, '\n')
+      const lines = normalized.split('\n')
       const translatedLines = []
 
       for (const line of lines) {

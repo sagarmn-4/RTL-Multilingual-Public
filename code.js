@@ -479,7 +479,6 @@
     figma.ui.postMessage({ type: "translate-items", language, targetLanguageCode: LANGUAGE_PROFILES[language].code, direction, items });
   }
   async function replaceTextPreservingTypography(node, text, language) {
-    var _a;
     const currentFonts = node.characters.length > 0 ? node.getRangeAllFontNames(0, node.characters.length) : [];
     await Promise.all(currentFonts.map((font) => figma.loadFontAsync(font)));
     const originalLength = node.characters.length;
@@ -493,8 +492,13 @@
     }
     if (text.includes("\n")) {
       node.characters = text;
-      const replacementFont = (_a = plans.find((p) => p.replacement)) == null ? void 0 : _a.font;
-      if (replacementFont) node.setRangeFontName(0, node.characters.length, replacementFont);
+      for (let i = 0; i < plans.length; i++) {
+        const plan = plans[i];
+        if (!plan.replacement) continue;
+        const start = Math.round(plan.segment.start / originalLength * text.length);
+        const end = i === plans.length - 1 ? text.length : Math.round(plan.segment.end / originalLength * text.length);
+        if (start < end) node.setRangeFontName(start, Math.min(end, text.length), plan.font);
+      }
       return plans.some((p) => p.replacement);
     }
     for (let index = plans.length - 1; index >= 0; index -= 1) {
@@ -748,8 +752,9 @@
     }
 
     async function translateText(text, target) {
-      // Split by newlines to preserve line breaks
-      const lines = text.split('\\n')
+      // Normalize all line break variants then split
+      const normalized = text.replace(/\\r\\n|\\r|\\u2028|\\u2029/g, '\\n')
+      const lines = normalized.split('\\n')
       const translatedLines = []
 
       for (const line of lines) {
