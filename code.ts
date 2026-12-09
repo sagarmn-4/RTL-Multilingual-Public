@@ -615,7 +615,7 @@ let html = __html__
 html = html.replace(/(id="language"[^>]*\bvalue=")[^"]*(")/, '$1' + escapeAttribute(initialParams.language) + '$2')
 html = html.replace(/(id="direction"[^>]*\bvalue=")[^"]*(")/, '$1' + escapeAttribute(initialParams.direction) + '$2')
 figma.root.setRelaunchData({ [TOOL_ID]: DISPLAY_NAME })
-figma.showUI(html, { width: 420, height: 520 })
+figma.showUI(html, { width: 420, height: 520, title: 'RTL & Localization' })
 
 function sendSelectionState(): void {
   const count = collectTextNodes().length

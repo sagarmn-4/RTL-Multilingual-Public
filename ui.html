@@ -34,7 +34,9 @@
     button, input, select { font: inherit; }
     #plugin-root { display: flex; flex-direction: column; width: 100%; min-height: 260px; }
     .plugin-content { padding: 16px 16px 12px; }
-    .section-title { margin: 0 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .01em; }
+    .plugin-header { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+    .plugin-icon { display: block; width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; border-radius: 6px; }
+    .section-title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .01em; }
     .field-list { display: grid; gap: 8px; }
     .field-row { display: grid; grid-template-columns: minmax(108px, 1fr) minmax(0, 1.9fr); align-items: center; gap: 12px; min-width: 0; }
     .field-row label { color: var(--secondary); font-size: 12px; }
@@ -79,7 +81,10 @@
 <body>
   <div id="plugin-root">
     <main class="plugin-content">
-      <h1 class="section-title">RTL &amp; Localization</h1>
+      <header class="plugin-header">
+        <img class="plugin-icon" src="__PLUGIN_ICON_DATA_URI__" alt="" aria-hidden="true">
+        <h1 class="section-title">RTL &amp; Localization</h1>
+      </header>
       <div id="preview-note">Localize Figma designs across languages, switch layout direction, and handle RTL adaptations</div>
       <div id="automatic-font-note">Unsupported fonts are replaced automatically using language-specific Noto families and configured weights.</div>
       <div class="field-list">
