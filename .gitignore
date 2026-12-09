@@ -1,2 +1,12 @@
 node_modules/
 .DS_Store
+
+# AI tooling
+.agents/
+.aider-desk/
+.claude/
+.impeccable/
+maclan-chat/
+skills-lock.json
+create-user-testing-report-snapshot.md
+figma-mcp-setup.md
