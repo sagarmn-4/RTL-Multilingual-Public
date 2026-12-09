@@ -213,10 +213,10 @@
     if (value === "MAX") return "MIN";
     return value;
   }
-  function setTextDirection(node, direction) {
+  function setTextDirection(node, shouldMirror) {
     if (node.textAlignHorizontal === "CENTER" || node.textAlignHorizontal === "JUSTIFIED") return false;
-    const next = direction === "RTL" ? "RIGHT" : "LEFT";
-    if (node.textAlignHorizontal === next) return false;
+    if (!shouldMirror) return false;
+    const next = node.textAlignHorizontal === "LEFT" ? "RIGHT" : "LEFT";
     node.textAlignHorizontal = next;
     return true;
   }
@@ -318,7 +318,7 @@
     }
     if (node.type === "TEXT") {
       try {
-        if (setTextDirection(node, direction)) report.entries["Text alignment"].changed += 1;
+        if (setTextDirection(node, shouldMirror)) report.entries["Text alignment"].changed += 1;
       } catch (cause) {
         recordFailure(report, ["Text alignment"], node, cause);
       }
@@ -532,7 +532,7 @@
         const fallbackApplied = result.preserved ? false : await replaceTextPreservingTypography(node, result.text, language);
         if (fallbackApplied) activeReport.entries.Typography.changed += 1;
         await Promise.all(node.getRangeAllFontNames(0, node.characters.length).map((font) => figma.loadFontAsync(font)));
-        setTextDirection(node, direction);
+        setTextDirection(node, activeReport.mirrored);
         node.setRelaunchData({ [TOOL_ID]: DISPLAY_NAME });
         updated += 1;
       } catch (cause) {
