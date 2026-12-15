@@ -1,6 +1,6 @@
 {
   "name": "RTL Multilingual Public",
-  "id": "a14e05fc-3359-442e-9517-a207dd14633d",
+  "id": "1702964392482262792",
   "api": "1.0.0",
   "main": "code.js",
   "documentAccess": "dynamic-page",
@@ -15,7 +15,7 @@
   },
   "relaunchButtons": [
     {
-      "command": "a14e05fc-3359-442e-9517-a207dd14633d",
+      "command": "1702964392482262792",
       "name": "Create translated RTL/LTR preview"
     }
   ],
