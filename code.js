@@ -532,7 +532,6 @@
         const fallbackApplied = result.preserved ? false : await replaceTextPreservingTypography(node, result.text, language);
         if (fallbackApplied) activeReport.entries.Typography.changed += 1;
         await Promise.all(node.getRangeAllFontNames(0, node.characters.length).map((font) => figma.loadFontAsync(font)));
-        setTextDirection(node, activeReport.mirrored);
         node.setRelaunchData({ [TOOL_ID]: DISPLAY_NAME });
         updated += 1;
       } catch (cause) {
